@@ -193,6 +193,7 @@ a[href]:hover {
 }
 [data-page="project"] .gallery-category-links::-webkit-scrollbar { display: none; }
 [data-page="project"] .gallery-category-nav a {
+    position: relative;
     flex: 0 0 auto;
     padding: 0;
     color: var(--color-black);
@@ -201,6 +202,15 @@ a[href]:hover {
     font-weight: 800;
     text-decoration: none;
     text-align: center;
+}
+[data-page="project"] .gallery-category-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    content: "";
 }
 [data-page="project"] .gallery-category-arrow { display: none; }
 [data-page="project"] .gallery-category-scrollbar {
@@ -220,7 +230,7 @@ a[href]:hover {
     background: #777;
     transform-origin: left center;
 }
-[data-page="project"] .gallery-category-nav.is-interacting .gallery-category-scrollbar { opacity: 1; }
+[data-page="project"] .gallery-category-nav.is-scrollable.is-interacting .gallery-category-scrollbar { opacity: 1; }
 [data-page="project"] .gallery-category-scrollbar > span { width: var(--scrollbar-width, 100%); }
 [data-page="project"] .category { scroll-margin-top: 180px; }
 [data-page="project"] .gallery {
@@ -567,6 +577,10 @@ a[href]:hover {
         line-height: 1;
         cursor: pointer;
     }
+    [data-page="project"] .gallery-category-nav:not(.is-scrollable) .gallery-category-arrow,
+    [data-page="project"] .gallery-category-nav:not(.is-scrollable) .gallery-category-scrollbar { display: none; }
+    [data-page="project"] .gallery-category-nav:not(.is-scrollable) .gallery-category-scroll { flex: 0 1 auto; }
+    [data-page="project"] .gallery-category-nav:not(.is-scrollable) .gallery-category-links { justify-content: center; }
     [data-module="about_me"] { grid-template-columns: 1fr; gap: 0; padding: 48px 32px; }
     [data-module="about_me"] > .image { width: calc((100% - 16px) / 2); max-width: none; justify-self: center; aspect-ratio: 3 / 4; }
     [data-module="about_me"] .content { min-height: 0; margin: -32px 0 0; padding: 64px 32px 32px; }
