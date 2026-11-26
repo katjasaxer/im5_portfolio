@@ -1,4 +1,4 @@
-# IM5 Wordpress `Protfolio Katja Saxer`
+# IM5 Wordpress `Portfolio Katja Saxer`
 
 ## Kurzbeschreibung
 Text
