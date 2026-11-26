@@ -1,13 +1,21 @@
 # IM5 Wordpress `Portfolio Katja Saxer`
 
 ## Kurzbeschreibung
-Text
+Im Rahmen des IM5-Projekts habe ich ein eigenes WordPress-Theme entwickelt. Die Website dient als persönliches Fotografie-Portfolio und präsentiert meine fotografischen Arbeiten in drei Kategorien.
 
 ## Learnings
-Text
+Während des Projekts habe ich gelernt, wie ein eigenes WordPress-Theme aufgebaut und eingerichtet wird. Dazu gehörten unter anderem die Installation und Anpassung eines eigenen Starter-Themes, die Erstellung von Menüs und Navigationsstrukturen sowie die Arbeit mit Custom Post Types und einem modularen Seitenaufbau.
+
+Besonders wertvoll war es, die Zusammenhänge zwischen Backend und Frontend besser zu verstehen und zu lernen, wie sich Inhalte in WordPress flexibel verwalten und auf der Website darstellen lassen.
 
 ## Schwierigkeiten
-Text
+Da ich bereits mit der Entwicklung begonnen hatte, bevor ein genauer Figma-Entwurf meines Portfolios vorlag, musste ich im späteren Verlauf viele Bereiche nochmals überarbeiten und anpassen.
+
+Eine weitere Schwierigkeit war, dass der Custom Post Type «Projekte» zunächst nicht im WordPress-Backend angezeigt wurde. Auch im Rahmen eines Coachings konnte das Problem nicht direkt gelöst werden. Schliesslich half mir der integrierte Codex Agent in PhpStorm, die Ursache zu finden und das Problem zu beheben.
+
+Eine zusätzliche Herausforderung war die Umbenennung der ursprünglich als «Projekte» angelegten Seiten in «Galerien». Dabei sollten die Bezeichnungen sowohl im Backend als auch im Frontend angepasst werden, ohne die bestehende Funktionalität zu beeinträchtigen. Da dafür verschiedene Stellen im Code betroffen waren, entschied ich mich gegen eine umfassende Umstrukturierung und nahm die Anpassungen möglichst gezielt vor.
 
 ## Ressourcen
-Text
+Tutorials von Lea zur Entwicklung eines eigenen WordPress-Themes
+
+Integrierter Codex Agent in PhpStorm zur Unterstützung bei der Fehlersuche und bei Code-Anpassungen
