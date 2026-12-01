@@ -1,7 +1,10 @@
 # IM5 Wordpress `Portfolio Katja Saxer`
 
 ## Kurzbeschreibung
-Im Rahmen des IM5-Projekts habe ich ein eigenes WordPress-Theme entwickelt. Die Website dient als persönliches Fotografie-Portfolio und präsentiert meine fotografischen Arbeiten in drei Kategorien.
+Im Rahmen des IM5-Projekts habe ich ein eigenes WordPress-Theme entwickelt. Die Website dient als persönliches Fotografie-Portfolio und präsentiert eine Auswahl meiner fotografischen Arbeiten in drei Kategorien.
+
+Zu meinen drei Kategorien (Landschaft, Tiere und Events) kommt man über das Menu oder durch die Container auf der Startseite.
+Die Galerien haben auch individuelle Unterkategorien, um schneller bei den gewünschen Bilder zu landen. Beim klicken auf ein Bild, kann man es auch in Grossansicht anschauen.
 
 ## Learnings
 Während des Projekts habe ich gelernt, wie ein eigenes WordPress-Theme aufgebaut und eingerichtet wird. Dazu gehörten unter anderem die Installation und Anpassung eines eigenen Starter-Themes, die Erstellung von Menüs und Navigationsstrukturen sowie die Arbeit mit Custom Post Types und einem modularen Seitenaufbau.
