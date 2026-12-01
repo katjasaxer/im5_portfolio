@@ -16,6 +16,9 @@ Eine weitere Schwierigkeit war, dass der Custom Post Type «Projekte» zunächst
 Eine zusätzliche Herausforderung war die Umbenennung der ursprünglich als «Projekte» angelegten Seiten in «Galerien». Dabei sollten die Bezeichnungen sowohl im Backend als auch im Frontend angepasst werden, ohne die bestehende Funktionalität zu beeinträchtigen. Da dafür verschiedene Stellen im Code betroffen waren, entschied ich mich gegen eine umfassende Umstrukturierung und nahm die Anpassungen möglichst gezielt vor.
 
 ## Ressourcen
-Tutorials von Lea zur Entwicklung eines eigenen WordPress-Themes
-
-Integrierter Codex Agent in PhpStorm zur Unterstützung bei der Fehlersuche und bei Code-Anpassungen
+- Starter-Theme aus dem Modul IM5
+- Tutorials von Lea zur Entwicklung eines eigenen WordPress-Themes
+- Codex in PHP-Storm als KI-Unterstützung beim Programmieren
+- [WordPress Developer Resources](https://developer.wordpress.org/themes/): Theme-Entwicklung, Hooks und Filter
+- [Carbon Fields Dokumentation](https://docs.carbonfields.net/): Felder für Optionen, Beiträge und Taxonomien
+- Schriften: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque?preview.script=Latn)
