@@ -1,9 +1,9 @@
 <?php
 /**
  * In diesem Ordner werden Custom Post Types verwaltet.
- * Für jeden Custom Post Type muss eine neue Datei erstellt werden
+ * Für jeden eigenen Inhaltstyp muss eine neue Datei erstellt werden
  * und in dieser Datei hinzugefügt werden. Der Dateiname sollte
- * dem Slug des Post Typs entsprechen.
+ * dem Slug des Inhaltstyps entsprechen.
  *
  * Dokumentation: https://developer.wordpress.org/reference/functions/register_post_type/
  */

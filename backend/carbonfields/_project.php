@@ -2,7 +2,7 @@
 use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 
-// -> Inhaltsfeld-Konfiguration des Custom Post Type `project`
+// -> Inhaltsfeld-Konfiguration des Inhaltstyps `project`
 Container::make('post_meta', 'Galerie')
     ->where('post_type', '=', 'project')
     ->add_fields([

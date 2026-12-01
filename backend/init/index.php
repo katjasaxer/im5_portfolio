@@ -4,7 +4,7 @@
  * und optimieren. Diese Datei muss in der Regel nicht bearbeitet werden.
  */
 
-// -> add image sizes
+// -> Bildgrössen hinzufügen
 add_image_size('preload', 20, 20);
 add_image_size('xxs', 100, 100);
 add_image_size('xs', 300, 300);
@@ -13,7 +13,7 @@ add_image_size('m', 1200, 1200);
 add_image_size('l', 1800, 1800);
 add_image_size('xl', 2800, 2800);
 
-// -> enable block editor and clean up
+// -> Block-Editor aktivieren und WordPress-Ausgabe bereinigen
 add_filter('use_block_editor_for_post_type', function () {
     return false;
 });
@@ -38,7 +38,8 @@ add_action(
     100,
 );
 
-// -> allow uploading svg images
+// -> SVG-Dateien zum Hochladen erlauben
+// Erlaubt WordPress zusätzlich, SVG-Dateien in die Mediathek hochzuladen.
 function wp_init_extend_upload_mimes ($mimes) {
     $mimes['svg'] = 'image/svg+xml';
     return $mimes;
@@ -46,7 +47,8 @@ function wp_init_extend_upload_mimes ($mimes) {
 
 add_filter('upload_mimes', 'wp_init_extend_upload_mimes');
 
-// -> remove posts from admin
+// -> Beiträge aus der Administration entfernen
+// Blendet den Standard-Beitragstyp „Beiträge“ im Backend und auf der Website aus.
 function remove_posts_from_admin ($args, $post_type) {
     if ($post_type === 'post') {
         $args['public'] = false;
@@ -65,7 +67,8 @@ function remove_posts_from_admin ($args, $post_type) {
 
 add_filter('register_post_type_args', 'remove_posts_from_admin', 10, 2);
 
-// -> remove categories and tags from admin
+// -> Kategorien und Schlagwörter aus der Administration entfernen
+// Blendet die Standard-Taxonomien Kategorien und Schlagwörter aus.
 function remove_categories_and_tags_from_admin ($args, $taxonomy) {
     if (in_array($taxonomy, ['category', 'post_tag'], true)) {
         $args['public'] = false;
@@ -81,18 +84,21 @@ function remove_categories_and_tags_from_admin ($args, $taxonomy) {
 
 add_filter('register_taxonomy_args', 'remove_categories_and_tags_from_admin', 10, 2);
 
-// -> remove wp comment functionality
+// -> WordPress-Kommentarfunktionen entfernen
+// Entfernt den Menüpunkt für Kommentare aus der WordPress-Administration.
 function remove_comments_admin_menu (): void {
     remove_menu_page('edit-comments.php'); // remove comments
 }
 
 add_action('admin_menu', 'remove_comments_admin_menu');
+// Deaktiviert Kommentare für Beiträge und Seiten.
 function remove_comment_support (): void {
     remove_post_type_support('post', 'comments');
     remove_post_type_support('page', 'comments');
 }
 
 add_action('init', 'remove_comment_support', 100);
+// Entfernt den Kommentar-Link aus der WordPress-Admin-Leiste.
 function remove_comments_in_admin_bar (): void {
     global $wp_admin_bar;
     $wp_admin_bar->remove_menu('comments');
@@ -100,7 +106,8 @@ function remove_comments_in_admin_bar (): void {
 
 add_action('wp_before_admin_bar_render', 'remove_comments_in_admin_bar');
 
-// -> remove unused backend items
+// -> Nicht verwendete Menüpunkte im Backend entfernen
+// Entfernt ungenutzte Design-Menüpunkte aus dem Backend.
 function remove_backend_items (): void {
     global $submenu;
     if (isset($submenu['themes.php'])) {
@@ -122,7 +129,8 @@ function remove_backend_items (): void {
 
 add_action('admin_menu', 'remove_backend_items', 999);
 
-// -> block direct access to disabled pages
+// -> Direkten Zugriff auf deaktivierte Seiten sperren
+// Leitet direkte Aufrufe der deaktivierten Design-Seiten im Backend um.
 function block_disabled_design_pages (): void {
     global $pagenow;
     $blocked_pages = [

@@ -7,4 +7,4 @@
 * Dokumentation: https://developer.wordpress.org/reference/functions/register_taxonomy/
 */
 
-// No custom taxonomies are currently registered.
+// Zurzeit sind keine eigenen Taxonomien registriert.

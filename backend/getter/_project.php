@@ -1,12 +1,13 @@
 <?php
 
+// Lädt die Galerie-Daten und bereitet Titel, Bilder, Abschnitte und Texte fürs Frontend auf.
 function get_project_by_id(int $id): array{
-    //collect data
+    // Daten aus dem Backend laden.
     $title = get_the_title($id);
     $image_id = carbon_get_post_meta($id, 'image');
     $image = $image_id ? get_media_by_id($image_id, 'full') : false;
     $section_data = carbon_get_post_meta($id, 'project_sections') ?: [];
-    // Keep showing the previous single category/gallery for existing projects.
+    // Bei älteren Galerien weiterhin die bisherige einzelne Kategorie und Galerie anzeigen.
     if (empty($section_data)) {
         $legacy_category = carbon_get_post_meta($id, 'category');
         $legacy_gallery = carbon_get_post_meta($id, 'gallery') ?: [];
@@ -28,7 +29,7 @@ function get_project_by_id(int $id): array{
     }, $section_data), static fn ($section) => !empty($section['category']) || !empty($section['gallery'])));
     $description = carbon_get_post_meta ($id, 'description');
     $text = carbon_get_post_meta($id, 'text');
-    //return data
+    // Aufbereitete Galeriedaten zurückgeben.
     return[
         'title' => $title,
         'image' => $image,

@@ -37,9 +37,9 @@ function get_media_by_id(int|string $id, string $size = 'm'): false|array
     return $data;
 }
 
-// -> Custom year field in the media library attachment details.
+// -> Eigenes Jahresfeld in den Details eines Mediathek-Anhangs ergänzen.
 add_filter('attachment_fields_to_edit', function (array $fields, WP_Post $post): array {
-    // The caption is WordPress's existing attachment caption (post_excerpt).
+    // Die Beschriftung entspricht dem vorhandenen WordPress-Bildtext (post_excerpt).
     if (isset($fields['post_excerpt'])) {
         $fields['post_excerpt']['required'] = true;
     }
@@ -61,7 +61,7 @@ add_filter('attachment_fields_to_save', function (array $post, array $attachment
     return $post;
 }, 10, 2);
 
-// -> Ein Menu anhand des Keys laden
+// -> Ein Menü anhand seines Schlüssels laden
 function get_menu_by_slug(string $slug): array
 {
     $theme_locations = get_nav_menu_locations();

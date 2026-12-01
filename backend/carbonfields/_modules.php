@@ -22,7 +22,7 @@ Container::make('post_meta', 'Module')
     ->where('post_type', '=', 'page')
     ->add_fields([
         Field::make('complex', 'modules', 'Module')
-            // -> example
+            // -> Beispiel
             ->add_fields('example', 'Beispiel', [
                 Field::make('text', 'title', 'Titel')->set_required(),
                 Field::make('image', 'image', 'Bild')->set_required(),
@@ -65,8 +65,8 @@ Container::make('post_meta', 'Module')
                 Field::make('rich_text', 'text_2', 'Text 2')->set_required(),
             ])
 
-            // todo: add new modules here
-            // -> SETTINGS
+            // TODO: Neue Module hier ergänzen.
+            // -> EINSTELLUNGEN
             ->set_layout('tabbed-vertical')
     ]);
 
@@ -90,7 +90,7 @@ function render_modules (): void {
                     ? get_media_by_id($module['image'], 'full')
                     : false;
                 break;
-                // todo: add data modifications for modules here as a new case
+                // TODO: Datenanpassungen für weitere Module hier als neuen Fall ergänzen.
             case 'overview_gallery':
                 $format_gallery_item = static function ($title, $image_id, $project_data) {
                     $image = $image_id ? get_media_by_id($image_id, 'm') : false;
@@ -127,7 +127,7 @@ function render_modules (): void {
                     }
                 }
 
-                // Keep cards entered in the previous repeatable structure visible.
+                // Zeigt weiterhin Karten an, die in der vorherigen wiederholbaren Struktur erfasst wurden.
                 if (empty($module['items']) && !empty($old_items)) {
                     foreach ($old_items as $old_item) {
                         $item = $format_gallery_item(
@@ -140,7 +140,7 @@ function render_modules (): void {
                         }
                     }
                 }
-                // Also keep the original one-card fields visible as the first card.
+                // Zeigt auch die ursprünglichen Ein-Karten-Felder als erste Karte an.
                 if (empty($module['items']) && !empty($module['image'])) {
                     $item = $format_gallery_item(
                         $module['title'] ?? '',
